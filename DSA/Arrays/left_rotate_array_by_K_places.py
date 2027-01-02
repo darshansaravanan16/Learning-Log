@@ -1,8 +1,24 @@
 # Problem: Left Rotate Array by K Places
 # Link: https://takeuforward.org/practice/dsa/left-rotate-array?tab=problem&solution=brute
+# Time: O(n x k), Space: O(1)
+# brute approach
+class Solution:
+    def rotateArray(self, nums, k: int) -> None:
+        if nums==[]:
+            return nums
+        else:
+            n = len(nums)
+            k%=n
+            for j in range(k):
+                first = nums[0]
+                for i in range(n-1):
+                    nums[i]=nums[i+1]
+                nums[n-1] = first
+        return nums
+     
+#Better approach
 # Time: O(n), Space: O(k)
 
-#Better approach
 class Solution:
     def rotateArray(self, nums, k: int) -> None:
         if nums == []:
@@ -20,6 +36,7 @@ class Solution:
 
 #Optimal approach
 # Time: O(n), Space: O(1)
+
 class Solution:
     def rotateArray(self, nums, k: int) -> None:
         n = len(nums)
